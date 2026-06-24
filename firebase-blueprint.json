@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Manufacturing Order (OF) representing a project containing multiple manufacturing stages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the project" },
+        "name": { "type": "string", "description": "Short project name or description" },
+        "numeroAffaire": { "type": "string", "description": "Standardised business identifier" },
+        "refBE": { "type": "string", "description": "BE Reference identifier" },
+        "client": { "type": "string", "description": "Client company name" },
+        "type": { "type": "string", "description": "Type of mechanical system" },
+        "deliveryDate": { "type": "string", "description": "Estimated or planned delivery date" },
+        "actualEndDate": { "type": "string", "description": "Actual date production was completed and verified" },
+        "estimatedDuration": { "type": "number", "description": "Total estimated hours across all tasks" },
+        "actualDuration": { "type": "number", "description": "Sum of actual hours logged on completed tasks" },
+        "status": { "type": "string", "description": "Status of the project" },
+        "currentStepIndex": { "type": "integer", "description": "Current processing phase index" },
+        "comments": { "type": "array", "description": "List of comment objects posted on this project" },
+        "blockedPhase": { "type": "string", "description": "Phase in which the project is currently blocked, if any" },
+        "blockedReason": { "type": "string", "description": "Explanation for why the project is blocked" },
+        "blockedSince": { "type": "string", "description": "Timestamp indicating when the project was set into blocked state" },
+        "createdDate": { "type": "string", "description": "Creation timestamp in YYYY-MM-DD" }
+      },
+      "required": ["id", "name", "numeroAffaire", "refBE", "client", "type", "deliveryDate", "estimatedDuration", "status", "currentStepIndex", "comments", "createdDate"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A single manufacturing operation or phase on a specific Manufacturing Order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the task" },
+        "projectId": { "type": "string", "description": "Identifier of the parent project" },
+        "projectName": { "type": "string", "description": "Duplicate parent project name for query performance" },
+        "numeroAffaire": { "type": "string", "description": "Duplicate business number of the parent project" },
+        "type": { "type": "string", "description": "Task phase (Découpe, Taraudage, Perçage, Assemblage, Contrôle)" },
+        "operatorId": { "type": "string", "description": "Identifier of the assigned operator" },
+        "operatorName": { "type": "string", "description": "Name of the assigned operator" },
+        "estimatedDuration": { "type": "number", "description": "Estimated task duration in hours" },
+        "actualDuration": { "type": "number", "description": "Real task duration logged in hours" },
+        "startTime": { "type": "string", "description": "ISO timestamp indicating when the operator started this task" },
+        "endTime": { "type": "string", "description": "ISO timestamp indicating when the operator completed this task" },
+        "status": { "type": "string", "description": "Status of this task" },
+        "comment": { "type": "string", "description": "Remarks added by the operator during execution" },
+        "controleEffectue": { "type": "boolean", "description": "Whether quality control has been validated" }
+      },
+      "required": ["id", "projectId", "projectName", "numeroAffaire", "type", "operatorId", "operatorName", "estimatedDuration", "actualDuration", "status", "comment", "controleEffectue"]
+    },
+    "Operator": {
+      "title": "Operator",
+      "description": "An operator registered in the workshop database",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique operator ID" },
+        "name": { "type": "string", "description": "Full name of the operator" },
+        "role": { "type": "string", "description": "Workshop role or specialization" }
+      },
+      "required": ["id", "name", "role"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "The collection of custom manufacturing orders tracked in ITEM Tunisia"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "The workflow tasks generated and tracked for each manufacturing order"
+    },
+    "/operators/{operatorId}": {
+      "schema": "Operator",
+      "description": "The permanent and custom operators working in the workshop"
+    }
+  }
+}

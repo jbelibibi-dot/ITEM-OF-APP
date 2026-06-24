@@ -1,0 +1,6 @@
+{
+  "name": "ITEM Tunisia - Pilotage des OF",
+  "description": "Application de digitalisation et de pilotage des Ordres de Fabrication (OF) pour ITEM Tunisia. Suivi de production en temps réel, base de connaissances et indicateurs KPI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
